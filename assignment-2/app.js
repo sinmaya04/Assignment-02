@@ -56,8 +56,14 @@
   function setQuantity(id, quantity) {
     const item = bag.find(entry => entry.id === id);
     if (!item) return;
-    if (quantity < 1) bag = bag.filter(entry => entry.id !== id);
-    else item.quantity = quantity;
+    const name = catalog[id].name;
+    if (quantity < 1) {
+      bag = bag.filter(entry => entry.id !== id);
+      showToast(`${name} removed from your bag.`);
+    } else {
+      item.quantity = quantity;
+      showToast(`${name} quantity updated.`);
+    }
     persistBag();
   }
 

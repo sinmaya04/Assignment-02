@@ -239,6 +239,7 @@ img, svg { max-width: 100%; }
 .product-info-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #928a83; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
 .product-info h2 { margin: 5px 0 2px; font: 600 20px/1.15 var(--serif); }
 .product-info p { min-height: 42px; margin: 5px 0 12px; color: var(--muted); font-size: 11px; }
+mark { padding: 0 .08em; background: #ffe0c2; color: var(--ink); }
 .product-price { color: var(--citrus); font: 600 19px var(--serif); }
 .product-card-actions { display: flex; align-items: center; gap: 8px; }
 .product-card-actions button { min-height: 35px; flex: 1; padding: 7px 9px; font-size: 8px; }

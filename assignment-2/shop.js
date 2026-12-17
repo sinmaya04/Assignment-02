@@ -58,8 +58,8 @@
   function escapeHtml(value) {
     return value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
   }
-  function highlightedName(name) {
-    const safe = escapeHtml(name);
+  function highlightText(value) {
+    const safe = escapeHtml(value);
     if (!state.search.trim()) return safe;
     const query = state.search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     return safe.replace(new RegExp(`(${query})`, 'ig'), '<mark>$1</mark>');
@@ -71,7 +71,7 @@
     items.forEach(product => {
       const card = document.createElement('article');
       card.className = 'product-card-shop';
-      card.innerHTML = `<div class="product-art-shop" data-kind="${product.kind}" data-tone="${product.tone}" role="img" aria-label="${product.name}"><span class="product-shape"></span><span class="product-badge">${product.badge}</span><button class="wishlist-button product-wishlist${wishlist.includes(product.id) ? ' is-saved' : ''}" type="button" data-wishlist="${product.id}" aria-label="${wishlist.includes(product.id) ? 'Remove from' : 'Add to'} wishlist" aria-pressed="${wishlist.includes(product.id)}">${wishlist.includes(product.id) ? '♥' : '♡'}</button></div><div class="product-info"><div class="product-info-top"><span>${categoryLabels[product.category]}</span><span class="rating">★ ${product.rating.toFixed(1)}</span></div><h2>${highlightedName(product.name)}</h2><p>${escapeHtml(product.description)}</p><div class="product-card-actions"><strong class="product-price">$${product.price}</strong><button class="soft-button" type="button" data-view-product="${product.id}">View</button><button class="primary-button" type="button" data-add-product="${product.id}">Add</button></div></div>`;
+      card.innerHTML = `<div class="product-art-shop" data-kind="${product.kind}" data-tone="${product.tone}" role="img" aria-label="${product.name}"><span class="product-shape"></span><span class="product-badge">${product.badge}</span><button class="wishlist-button product-wishlist${wishlist.includes(product.id) ? ' is-saved' : ''}" type="button" data-wishlist="${product.id}" aria-label="${wishlist.includes(product.id) ? 'Remove from' : 'Add to'} wishlist" aria-pressed="${wishlist.includes(product.id)}">${wishlist.includes(product.id) ? '♥' : '♡'}</button></div><div class="product-info"><div class="product-info-top"><span>${categoryLabels[product.category]}</span><span class="rating">★ ${product.rating.toFixed(1)}</span></div><h2>${highlightText(product.name)}</h2><p>${highlightText(product.description)}</p><div class="product-card-actions"><strong class="product-price">$${product.price}</strong><button class="soft-button" type="button" data-view-product="${product.id}">View</button><button class="primary-button" type="button" data-add-product="${product.id}">Add</button></div></div>`;
       grid.append(card);
     });
     const count = document.querySelector('[data-result-count]');
