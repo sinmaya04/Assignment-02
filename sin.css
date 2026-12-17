@@ -516,6 +516,10 @@ h2 {
     line-height: 1;
 }
 
+.testimonial-copy {
+    text-align: right;
+}
+
 .testimonial blockquote {
     text-align: right;
     max-width: 340px;
