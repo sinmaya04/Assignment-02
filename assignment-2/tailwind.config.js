@@ -1,3 +1,4 @@
+// Tailwind theme tokens used by the site pages.
 window.tailwind = window.tailwind || {};
 window.tailwind.config = {
   theme: {

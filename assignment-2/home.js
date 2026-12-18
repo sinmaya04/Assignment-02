@@ -1,3 +1,4 @@
+// Home page interactions for the hero, collection, and featured products.
 (() => {
   'use strict';
 

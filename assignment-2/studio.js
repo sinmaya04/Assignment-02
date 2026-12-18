@@ -1,3 +1,4 @@
+// Studio page opening status, booking form, and FAQ interactions.
 (() => {
   'use strict';
 

@@ -1,3 +1,4 @@
+// Shop page product catalog, filtering, sorting, and quick-view behavior.
 (() => {
   'use strict';
 

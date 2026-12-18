@@ -1,3 +1,4 @@
+// Shared site behavior: bag state, navigation, toasts, and page utilities.
 (() => {
   'use strict';
 
