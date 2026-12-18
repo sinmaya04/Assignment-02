@@ -3,25 +3,25 @@
   'use strict';
 
   const products = [
-    { id: 'amber-bud-vase', name: 'Amber bud vase', price: 48, category: 'vases', rating: 4.9, badge: 'Studio pick', description: 'A hand-glazed little vessel for one favourite stem.', size: '14 cm', material: 'Glazed stoneware', kind: 'vase', tone: 'amber' },
-    { id: 'peach-flower-vase', name: 'Peach flower vase', price: 62, category: 'vases', rating: 4.8, badge: 'Bestseller', description: 'Soft peach clay with a gently rounded, sculptural shape.', size: '20 cm', material: 'Peach stoneware', kind: 'vase', tone: 'peach' },
-    { id: 'mineral-pitcher', name: 'Mineral pitcher', price: 78, category: 'vases', rating: 4.9, badge: 'Small batch', description: 'A generous pitcher finished in our mineral white glaze.', size: '24 cm', material: 'Glazed stoneware', kind: 'vase', tone: 'white' },
-    { id: 'citrus-stem-vase', name: 'Citrus stem vase', price: 56, category: 'vases', rating: 4.7, badge: 'New', description: 'A bright citrus glaze that makes even a single stem glow.', size: '18 cm', material: 'Glazed stoneware', kind: 'vase', tone: 'citrus' },
-    { id: 'citrus-bowl', name: 'Citrus bowl', price: 32, category: 'tableware', rating: 4.8, badge: 'Handmade', description: 'A low, generous bowl for fruit, bread or a slow breakfast.', size: '22 cm', material: 'White stoneware', kind: 'bowl', tone: 'white' },
-    { id: 'everyday-cup', name: 'Everyday cup', price: 24, category: 'tableware', rating: 4.6, badge: 'Pair well', description: 'A comfortable, tactile cup for your everyday cup of tea.', size: '250 ml', material: 'Stoneware', kind: 'cup', tone: 'peach' },
-    { id: 'trinket-dish', name: 'Trinket dish', price: 28, category: 'tableware', rating: 4.8, badge: 'Little things', description: 'A small catch-all dish for rings, keys and other keepsakes.', size: '12 cm', material: 'Chalk-glazed ceramic', kind: 'dish', tone: 'white' },
-    { id: 'dried-citrus-bundle', name: 'Dried citrus bundle', price: 36, category: 'botanicals', rating: 4.9, badge: 'Seasonal', description: 'Naturally dried citrus slices, bundled for a sunny shelf.', size: '8 slices', material: 'Dried orange', kind: 'plant', tone: 'citrus' },
-    { id: 'olive-stems', name: 'Olive stems', price: 42, category: 'botanicals', rating: 4.7, badge: 'Long lasting', description: 'Air-dried olive branches with soft, muted green leaves.', size: '45 cm', material: 'Dried olive', kind: 'plant', tone: 'white' },
-    { id: 'morning-set', name: 'Morning set', price: 96, category: 'rituals', rating: 5.0, badge: 'Gift set', description: 'A candle, a little citrus and a dish for an unhurried start.', size: '3 pieces', material: 'Ceramic, soy wax & citrus', kind: 'set', tone: 'citrus' },
-    { id: 'slow-candle', name: 'Slow candle', price: 34, category: 'rituals', rating: 4.8, badge: 'Small batch', description: 'A gentle citrus and cedar scent poured in a ceramic cup.', size: '180 g', material: 'Soy wax & stoneware', kind: 'candle', tone: 'peach' },
-    { id: 'glaze-sampler', name: 'Glaze sampler', price: 54, category: 'rituals', rating: 4.7, badge: 'Studio made', description: 'Four small glaze test tiles in our warm seasonal palette.', size: '4 pieces', material: 'Glazed stoneware', kind: 'dish', tone: 'amber' }
+    { id: 'amber-bud-vase', name: 'Amber bud vase', price: 48, category: 'vases', rating: 4.9, badge: 'Studio pick', description: 'Hand-glazed stoneware, 14cm. Perfect for a single stem or dried grass.', size: '14 cm', material: 'Glazed stoneware', kind: 'vase', tone: 'amber' },
+    { id: 'chalk-moon-vase', name: 'Chalk moon vase', price: 64, category: 'vases', rating: 4.8, badge: 'Bestseller', description: 'A round, chalky white vessel with a matte mineral glaze. Made for olive branches.', size: '19 cm', material: 'Mineral-glazed stoneware', kind: 'moon', tone: 'white' },
+    { id: 'peach-column-vase', name: 'Peach column vase', price: 42, category: 'vases', rating: 4.6, badge: '', description: 'Tall and slender in soft peach clay. Lovely in pairs on a shelf.', size: '21 cm', material: 'Peach stoneware', kind: 'column', tone: 'peach' },
+    { id: 'citrus-bowl', name: 'Citrus fruit bowl', price: 56, category: 'tableware', rating: 4.9, badge: 'New', description: 'A wide, deep bowl thrown for piles of seasonal fruit on the kitchen table.', size: '24 cm', material: 'White stoneware', kind: 'bowl', tone: 'white' },
+    { id: 'morning-cup', name: 'Morning cup', price: 18, category: 'tableware', rating: 4.7, badge: '', description: 'Holds a generous 300ml of tea or coffee. Glazed inside, raw clay outside.', size: '300 ml', material: 'Stoneware', kind: 'cup', tone: 'white' },
+    { id: 'trinket-dish', name: 'Trinket dish', price: 14, category: 'tableware', rating: 4.5, badge: '', description: 'A small shallow dish for rings, keys or a slice of something sweet.', size: '12 cm', material: 'Chalk-glazed ceramic', kind: 'dish', tone: 'white' },
+    { id: 'golden-hour-candle', name: 'Golden hour candle', price: 24, category: 'candles', rating: 4.8, badge: 'Bestseller', description: 'Soy wax pillar scented with neroli, bergamot and warm amber.', size: '180 g', material: 'Soy wax', kind: 'tapers', tone: 'peach' },
+    { id: 'orange-peel-tin', name: 'Orange peel tin', price: 16, category: 'candles', rating: 4.4, badge: '', description: 'A travel tin candle that smells like peeling a fresh orange.', size: '90 g', material: 'Soy wax and tin', kind: 'tin', tone: 'white' },
+    { id: 'dried-pampas-bundle', name: 'Dried pampas bundle', price: 22, category: 'botanicals', rating: 4.6, badge: '', description: 'Fluffy, naturally dried pampas stems that last for years.', size: '5 stems', material: 'Dried botanicals', kind: 'column', tone: 'peach' },
+    { id: 'olive-stems', name: 'Olive stem bunch', price: 28, category: 'botanicals', rating: 4.7, badge: 'New', description: 'Preserved olive branches with silvery green leaves.', size: '6 stems', material: 'Dried olive', kind: 'moon', tone: 'white' },
+    { id: 'dried-citrus-garland', name: 'Dried citrus garland', price: 19, category: 'botanicals', rating: 4.5, badge: '', description: 'Slow-dried orange slices strung on cotton twine. Smells like the holidays.', size: '90 cm', material: 'Dried orange and cotton', kind: 'garland', tone: 'citrus' },
+    { id: 'morning-set', name: 'Morning set', price: 96, category: 'sets', rating: 5.0, badge: 'Save 15%', description: 'Two morning cups, a trinket dish and a candle — the full slow-morning ritual.', size: '4 pieces', material: 'Ceramic and soy wax', kind: 'set', tone: 'citrus' }
   ];
 
   const grid = document.querySelector('[data-product-grid]');
   if (!grid) return;
-  const categoryLabels = { vases: 'Vases', tableware: 'Tableware', botanicals: 'Botanicals', rituals: 'Rituals' };
+  const categoryLabels = { vases: 'Vases', tableware: 'Tableware', candles: 'Candles', botanicals: 'Botanicals', sets: 'Sets' };
   const wishlistKey = 'citra-wishlist-v1';
-  const state = { category: 'all', search: '', sort: 'featured', maxPrice: 120, wishlistOnly: false };
+  const state = { category: 'all', search: '', sort: 'featured', maxPrice: 100, wishlistOnly: false };
   let wishlist = [];
   let quickProduct = null;
   let quickQuantity = 1;
@@ -72,11 +72,25 @@
     items.forEach(product => {
       const card = document.createElement('article');
       card.className = 'product-card-shop';
-      card.innerHTML = `<div class="product-art-shop" data-kind="${product.kind}" data-tone="${product.tone}" role="img" aria-label="${product.name}"><span class="product-shape"></span><span class="product-badge">${product.badge}</span><button class="wishlist-button product-wishlist${wishlist.includes(product.id) ? ' is-saved' : ''}" type="button" data-wishlist="${product.id}" aria-label="${wishlist.includes(product.id) ? 'Remove from' : 'Add to'} wishlist" aria-pressed="${wishlist.includes(product.id)}">${wishlist.includes(product.id) ? '♥' : '♡'}</button></div><div class="product-info"><div class="product-info-top"><span>${categoryLabels[product.category]}</span><span class="rating">★ ${product.rating.toFixed(1)}</span></div><h2>${highlightText(product.name)}</h2><p>${highlightText(product.description)}</p><div class="product-card-actions"><strong class="product-price">$${product.price}</strong><button class="soft-button" type="button" data-view-product="${product.id}">View</button><button class="primary-button" type="button" data-add-product="${product.id}">Add</button></div></div>`;
+      const hasStems = ['vase', 'moon', 'column'].includes(product.kind);
+      const extras = hasStems
+        ? '<span class="product-stem"></span><i class="product-leaf leaf-one"></i><i class="product-leaf leaf-two"></i><i class="product-leaf leaf-three"></i>'
+        : product.kind === 'cup' || product.kind === 'tin'
+          ? '<span class="product-slice"></span>'
+          : product.kind === 'dish'
+            ? '<span class="product-orange"></span><span class="product-slice small-slice"></span>'
+            : product.kind === 'tapers'
+              ? '<span class="product-candle-second"></span>'
+              : product.kind === 'set'
+                ? '<span class="product-set-cup"></span><span class="product-set-orange"></span><span class="product-set-dish"></span>'
+                : '';
+      card.innerHTML = `<div class="product-art-shop" data-kind="${product.kind}" data-tone="${product.tone}" role="img" aria-label="${product.name}"><span class="product-shape"></span>${extras}<span class="product-badge">${product.badge}</span><button class="wishlist-button product-wishlist${wishlist.includes(product.id) ? ' is-saved' : ''}" type="button" data-wishlist="${product.id}" aria-label="${wishlist.includes(product.id) ? 'Remove from' : 'Add to'} wishlist" aria-pressed="${wishlist.includes(product.id)}">${wishlist.includes(product.id) ? '♥' : '♡'}</button></div><div class="product-info"><div class="product-info-top"><span>${categoryLabels[product.category]}</span><span class="rating">★ ${product.rating.toFixed(1)}</span></div><h2>${highlightText(product.name)}</h2><p>${highlightText(product.description)}</p><div class="product-card-actions"><strong class="product-price">$${product.price}</strong><button class="soft-button" type="button" data-view-product="${product.id}">View</button><button class="primary-button" type="button" data-add-product="${product.id}">Add</button></div></div>`;
       grid.append(card);
     });
     const count = document.querySelector('[data-result-count]');
     if (count) count.textContent = String(items.length);
+    const wishCount = document.querySelector('[data-wishlist-count]');
+    if (wishCount) wishCount.textContent = String(wishlist.length);
     document.querySelector('[data-empty-state]')?.toggleAttribute('hidden', items.length > 0);
     document.querySelectorAll('[data-category]').forEach(button => button.classList.toggle('is-active', button.dataset.category === state.category));
     document.querySelectorAll('[data-wishlist]').forEach(button => {
@@ -160,12 +174,12 @@
     }
     if (event.target.closest('[data-quick-wishlist]') && quickProduct) toggleWishlist(quickProduct.id);
     if (event.target.closest('[data-clear-filters]')) {
-      state.category = 'all'; state.search = ''; state.sort = 'featured'; state.maxPrice = 120; state.wishlistOnly = false;
+      state.category = 'all'; state.search = ''; state.sort = 'featured'; state.maxPrice = 100; state.wishlistOnly = false;
       document.querySelector('[data-search]').value = '';
       document.querySelector('[data-sort]').value = 'featured';
-      document.querySelector('[data-max-price]').value = '120';
+      document.querySelector('[data-max-price]').value = '100';
       document.querySelector('[data-wishlist-only]').checked = false;
-      document.querySelector('[data-price-value]').textContent = '$120';
+      document.querySelector('[data-price-value]').textContent = '$100';
       const params = new URLSearchParams(window.location.search); params.delete('cat'); params.delete('product');
       history.replaceState(null, '', `${location.pathname}${params.size ? `?${params}` : ''}`);
       renderProducts();

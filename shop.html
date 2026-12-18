@@ -1,0 +1,72 @@
+<!-- Shop page: catalog, filters, quick views, and the shared shopping bag. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shop handmade ceramics, tableware, candles, and botanicals from Citra &amp; Co.">
+  <title>The Shop — Citra &amp; Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="tailwind.config.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="app.js" defer></script>
+  <script src="shop.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="topbar">
+        <a class="brand" href="index.html" aria-label="Citra and Co. home"><span class="brand-mark" aria-hidden="true">C&amp;</span><span class="brand-name">CITRA<br><em>&amp; CO.</em></span></a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">☰</button>
+        <nav class="main-nav" id="site-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a><a href="shop.html" aria-current="page">Shop</a>
+          <a href="index.html#collections">Collections</a><a href="index.html#journal">Journal</a>
+          <a href="index.html#about">About</a><a href="studio.html">Studio</a>
+        </nav>
+        <div class="header-actions"><a class="book-link" href="studio.html#booking">Book a visit</a><button class="bag-open" type="button" aria-controls="bag-drawer" aria-expanded="false"><span class="bag-indicator"></span>Bag (<span data-bag-count>0</span>)</button></div>
+      </div>
+    </header>
+    <section class="shop-heading shop-heading-reference">
+      <div class="shop-hero-copy">
+        <p class="breadcrumb"><a href="index.html">Home</a> / <span>Shop</span></p>
+        <h1>The shop<br><span>made by hand</span></h1>
+        <p>Vases, tableware, candles and dried botanicals — every piece is made in small batches in our Kandy studio.</p>
+        <p class="shipping-pill">● &nbsp; Free shipping over $80</p>
+      </div>
+      <div class="shop-hero-stilllife" aria-hidden="true"><i class="stilllife-sphere"></i><i class="stilllife-vase"></i><i class="stilllife-orange"></i><i class="stilllife-slice"></i><i class="stilllife-stems"></i></div>
+    </section>
+    <main class="shop-main shop-main-reference">
+      <section class="shop-toolbar" aria-label="Filter products">
+        <div class="shop-toolbar-top">
+          <div class="category-row" role="group" aria-label="Product category">
+            <button class="category-button is-active" type="button" data-category="all">All <span data-category-count="all">12</span></button>
+            <button class="category-button" type="button" data-category="vases">Vases <span data-category-count="vases">3</span></button>
+            <button class="category-button" type="button" data-category="tableware">Tableware <span data-category-count="tableware">3</span></button>
+            <button class="category-button" type="button" data-category="candles">Candles <span data-category-count="candles">2</span></button>
+            <button class="category-button" type="button" data-category="botanicals">Botanicals <span data-category-count="botanicals">3</span></button>
+            <button class="category-button" type="button" data-category="sets">Sets <span data-category-count="sets">1</span></button>
+          </div>
+          <label class="search-box"><span class="sr-only">Search products</span><input type="search" data-search placeholder="Search vases, candles…"></label>
+          <label class="sort-label">Sort<select class="filter-control" data-sort><option value="featured">Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="rating">Top rated</option><option value="name">Name</option></select></label>
+        </div>
+        <div class="shop-toolbar-bottom">
+          <label class="max-price-label">Max price <input type="range" min="10" max="100" step="1" value="100" data-max-price><span data-price-value>$100</span></label>
+          <label class="wishlist-only"><input type="checkbox" data-wishlist-only> Wishlist only <span>(<b data-wishlist-count>0</b>)</span></label>
+          <p class="result-line"><strong data-result-count>12</strong> of 12 pieces</p>
+        </div>
+      </section>
+      <!-- Products are rendered from the shop catalog in shop.js. -->
+      <section class="product-grid" data-product-grid aria-label="Products"></section>
+      <section class="empty-state" data-empty-state hidden><h2>No pieces found</h2><p>Try changing your search or filters.</p><button class="soft-button" type="button" data-clear-filters>Clear filters</button></section>
+    </main>
+    <section class="studio-seconds"><div><p class="eyebrow">Studio seconds</p><h2>Little flaws, lower prices</h2><p>Pieces with tiny glaze marks are sold at the studio for up to 40% off. Book a visit to browse them in person.</p><a class="primary-button" href="studio.html#booking">Book a visit</a></div><div class="seconds-orange" role="img" aria-label="A ripe orange"></div></section>
+    <footer class="site-footer" id="footer"><p>© <span data-current-year></span> Citra &amp; Co. — Handmade with warmth</p><nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><a href="studio.html">Studio</a><a href="#footer">Instagram</a><a href="#footer">Privacy</a></nav></footer>
+  </div>
+  <button class="back-top" type="button" aria-label="Back to top">↑</button><div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <div class="drawer-backdrop" data-bag-backdrop></div><aside class="bag-drawer" id="bag-drawer" aria-label="Shopping bag" aria-hidden="true"><div class="drawer-head"><h2>Your bag <span>(<span data-bag-count>0</span>)</span></h2><button class="icon-button" type="button" aria-label="Close bag" data-bag-close>×</button></div><div class="drawer-items" data-bag-items></div><p class="shipping-note" data-shipping-note>Free shipping on orders over $80.</p><div class="shipping-track" aria-label="Free shipping progress"><div class="shipping-fill" data-shipping-fill></div></div><div class="drawer-total"><span>Subtotal</span><strong data-bag-subtotal>$0.00</strong></div><button class="primary-button drawer-checkout" type="button" data-checkout>Checkout</button></aside>
+  <div class="modal-backdrop" data-quick-backdrop></div><section class="quick-modal" data-quick-modal role="dialog" aria-modal="true" aria-labelledby="quick-title" aria-hidden="true"><button class="icon-button quick-close" type="button" aria-label="Close quick view" data-quick-close>×</button><div class="quick-image" data-quick-art role="img" aria-label="Product image"><div></div></div><div class="quick-copy"><p class="eyebrow" data-quick-category>Category</p><p class="rating" data-quick-rating>★ 4.9</p><h2 id="quick-title" class="section-title" data-quick-title></h2><p class="quick-price" data-quick-price></p><p class="muted" data-quick-description></p><dl class="quick-facts"><div><dt>Size</dt><dd data-quick-size></dd></div><div><dt>Material</dt><dd data-quick-material></dd></div></dl><div class="quick-actions"><div class="qty-control" aria-label="Quantity"><button type="button" data-quick-qty="-1" aria-label="Decrease quantity">−</button><span data-quick-quantity>1</span><button type="button" data-quick-qty="1" aria-label="Increase quantity">+</button></div><button class="primary-button" type="button" data-quick-add>Add to bag · <span data-quick-total></span></button><button class="wishlist-button" type="button" data-quick-wishlist aria-label="Add to wishlist">♡</button></div></div></section>
+</body>
+</html>

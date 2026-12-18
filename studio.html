@@ -1,0 +1,93 @@
+<!-- Studio page: Kandy hours, studio sessions, bookings, and questions. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Visit the Citra &amp; Co. studio in Kandy and reserve a handmade pottery experience.">
+  <title>Visit Our Studio — Citra &amp; Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="tailwind.config.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="app.js" defer></script>
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="topbar">
+        <a class="brand" href="index.html" aria-label="Citra and Co. home"><span class="brand-mark" aria-hidden="true">C&amp;</span><span class="brand-name">CITRA<br><em>&amp; CO.</em></span></a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">☰</button>
+        <nav class="main-nav" id="site-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="index.html#collections">Collections</a>
+          <a href="index.html#journal">Journal</a><a href="index.html#about">About</a><a href="studio.html" aria-current="page">Studio</a>
+        </nav>
+        <div class="header-actions"><a class="book-link" href="#booking">Book a visit</a><button class="bag-open" type="button" aria-controls="bag-drawer" aria-expanded="false"><span class="bag-indicator"></span>Bag (<span data-bag-count>0</span>)</button></div>
+      </div>
+    </header>
+    <section class="studio-hero studio-hero-reference">
+      <div class="studio-intro">
+        <p class="breadcrumb"><a href="index.html">Home</a> / <span>Studio</span></p>
+        <h1>Visit our studio<br><span>in the hills of Kandy</span></h1>
+        <p>Come by for tea, browse seconds at studio prices, or book a private pottery session for two. We keep the kettle warm.</p>
+        <div class="studio-hero-actions"><a class="primary-button" href="#booking">Book a visit</a><a class="outline-button" href="#questions">Questions</a></div>
+      </div>
+      <aside class="opening-card">
+        <div class="opening-card-head"><h2>Opening hours</h2><span class="open-status is-closed" data-open-status><i class="status-dot"></i><b data-open-label>Closed</b></span></div>
+        <p class="next-opening" data-next-opening>Opens Thursday at 10am</p>
+        <ul class="hours-list" data-hours-list aria-label="Weekly opening hours">
+          <li data-weekday="1"><span>Monday</span><span>Closed</span></li><li data-weekday="2"><span>Tuesday</span><span>Closed</span></li>
+          <li data-weekday="3"><span>Wednesday</span><span>Closed</span></li><li data-weekday="4"><span>Thursday</span><span>10am – 6pm</span></li>
+          <li data-weekday="5"><span>Friday</span><span>10am – 6pm</span></li><li data-weekday="6"><span>Saturday</span><span>10am – 6pm</span></li>
+          <li data-weekday="0"><span>Sunday</span><span>10am – 6pm</span></li>
+        </ul>
+        <p class="studio-address">12 Peradeniya Road, Kandy · <a href="tel:+94812345678">+94 81 234 5678</a></p>
+      </aside>
+    </section>
+    <main>
+      <section class="experiences-section experiences-reference" id="experiences">
+        <div class="section-heading"><h2 class="section-title">Ways to <span>spend the afternoon</span></h2><p class="eyebrow">Click one to start booking</p></div>
+        <div class="experience-grid">
+          <article class="experience-card"><p class="eyebrow">Drop in</p><h3>Studio visit</h3><p>Tea, a tour of the kiln room and first pick of seconds.</p><div class="experience-bottom"><strong>Free <small>· 45 min</small></strong><button type="button" class="text-link" data-experience="visit">Book this</button></div></article>
+          <article class="experience-card is-featured"><p class="eyebrow">Most loved</p><h3>Pottery for two</h3><p>Throw your own cups on the wheel. We glaze and post them to you.</p><div class="experience-bottom"><strong>$90 <small>for two · 2 hrs</small></strong><button type="button" class="text-link" data-experience="pottery">Book this</button></div></article>
+          <article class="experience-card"><p class="eyebrow">One to one</p><h3>Styling session</h3><p>Bring photos of your room and we’ll build a still life together.</p><div class="experience-bottom"><strong>$35 <small>· 1 hr</small></strong><button type="button" class="text-link" data-experience="styling">Book this</button></div></article>
+        </div>
+      </section>
+      <!-- Booking form and saved visits. -->
+      <section class="booking-section booking-reference" id="booking">
+        <div class="booking-form-panel">
+          <p class="eyebrow">Bookings</p><h2 class="section-title">Reserve your visit</h2><p class="form-intro">We're open Thursday to Sunday. Fields marked * are required.</p>
+          <form class="booking-form" data-booking-form novalidate>
+            <div class="form-field field-name" data-field="name"><label for="guest-name">Full name *</label><input id="guest-name" name="name" autocomplete="name"><span class="field-error" data-error-for="name"></span></div>
+            <div class="form-field" data-field="email"><label for="guest-email">Email *</label><input id="guest-email" name="email" type="email" autocomplete="email"><span class="field-error" data-error-for="email"></span></div>
+            <div class="form-field" data-field="phone"><label for="guest-phone">Phone</label><input id="guest-phone" name="phone" type="tel" autocomplete="tel" placeholder="+94 7X XXX XXXX"><span class="field-error" data-error-for="phone"></span></div>
+            <div class="form-field" data-field="experience"><label for="experience-select">Experience *</label><select id="experience-select" name="experience"><option value="">Choose one…</option><option value="visit">Studio visit (free)</option><option value="pottery">Pottery for two ($90)</option><option value="styling">Styling session ($35)</option></select><span class="field-error" data-error-for="experience"></span></div>
+            <div class="form-field" data-field="guests"><label for="guest-count">Guests *</label><input id="guest-count" name="guests" type="number" min="1" max="6" value="1"><span class="field-error" data-error-for="guests"></span></div>
+            <div class="form-field" data-field="date"><label for="booking-date">Date *</label><input id="booking-date" name="date" type="date"><span class="field-error" data-error-for="date"></span></div>
+            <div class="form-field" data-field="time"><label for="booking-time">Time *</label><select id="booking-time" name="time"><option value="">Choose a time…</option><option value="10:00">10am</option><option value="11:00">11am</option><option value="12:00">12pm</option><option value="13:00">1pm</option><option value="14:00">2pm</option><option value="15:00">3pm</option><option value="16:00">4pm</option><option value="17:00">5pm</option></select><span class="field-error" data-error-for="time"></span></div>
+            <div class="form-field message-field" data-field="message"><label for="booking-message">Anything we should know?</label><span class="message-counter"><span data-message-count>0</span> / 300</span><textarea id="booking-message" name="message" rows="4" maxlength="300"></textarea><span class="field-error" data-error-for="message"></span></div>
+            <p class="booking-total"><span>Total:</span> <strong data-booking-total>$0</strong></p><button class="primary-button booking-submit" type="submit">Confirm booking</button><p class="booking-success" data-booking-success role="status"></p>
+          </form>
+        </div>
+        <aside class="your-bookings"><div class="your-bookings-heading"><h2>Your bookings</h2><span class="booking-count-badge" data-booking-count>0</span></div><div data-booking-list><p class="muted no-bookings">No bookings yet.<br>Pick an experience to get started.</p></div><div class="booking-sprig" aria-hidden="true">♧</div></aside>
+      </section>
+      <section class="faq-section faq-reference" id="questions">
+        <div class="faq-intro"><h2 class="section-title">Good to <span>know</span></h2><p>Still wondering about something? Send us a note through the booking form and we'll reply within a day.</p><button class="text-link faq-toggle-all" type="button" aria-expanded="false" data-faq-all>Open all</button></div>
+        <div class="faq-list" data-faq-list>
+          <article class="faq-item"><h3><button type="button" aria-expanded="true"><span>Do I need to book a studio visit?</span><span class="faq-icon">×</span></button></h3><div class="faq-answer"><p>Walk-ins are always welcome, but booking means we will have tea ready and a seconds shelf set aside for you.</p></div></article>
+          <article class="faq-item"><h3><button type="button" aria-expanded="false"><span>What happens to the cups I make?</span><span class="faq-icon">+</span></button></h3><div class="faq-answer" hidden><p>We glaze and fire your pieces, then post them to you when they are ready.</p></div></article>
+          <article class="faq-item"><h3><button type="button" aria-expanded="false"><span>Can I bring children?</span><span class="faq-icon">+</span></button></h3><div class="faq-answer" hidden><p>Children are welcome with an accompanying adult. Please mention them in your booking note.</p></div></article>
+          <article class="faq-item"><h3><button type="button" aria-expanded="false"><span>How do I cancel or change a booking?</span><span class="faq-icon">+</span></button></h3><div class="faq-answer" hidden><p>Use Cancel booking beside your saved visit, then choose another available date.</p></div></article>
+          <article class="faq-item"><h3><button type="button" aria-expanded="false"><span>Do you ship internationally?</span><span class="faq-icon">+</span></button></h3><div class="faq-answer" hidden><p>Yes. Ask the studio about international shipping options and rates.</p></div></article>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer" id="footer"><p>© <span data-current-year></span> Citra &amp; Co. — Handmade with warmth</p><nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="#footer">Instagram</a><a href="#footer">Privacy</a></nav></footer>
+  </div>
+  <button class="back-top" type="button" aria-label="Back to top">↑</button><div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <div class="drawer-backdrop" data-bag-backdrop></div><aside class="bag-drawer" id="bag-drawer" aria-label="Shopping bag" aria-hidden="true"><div class="drawer-head"><h2>Your bag <span>(<span data-bag-count>0</span>)</span></h2><button class="icon-button" type="button" aria-label="Close bag" data-bag-close>×</button></div><div class="drawer-items" data-bag-items></div><p class="shipping-note" data-shipping-note>Free shipping on orders over $80.</p><div class="shipping-track" aria-label="Free shipping progress"><div class="shipping-fill" data-shipping-fill></div></div><div class="drawer-total"><span>Subtotal</span><strong data-bag-subtotal>$0.00</strong></div><button class="primary-button drawer-checkout" type="button" data-checkout>Checkout</button></aside>
+</body>
+</html>

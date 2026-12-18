@@ -4,8 +4,8 @@
 
   const BOOKING_KEY = 'citra-bookings-v1';
   const openingDays = new Set([0, 4, 5, 6]);
-  const prices = { pottery: 85, styling: 45, glaze: 35 };
-  const titles = { pottery: 'Pottery for two', styling: 'Slow table styling', glaze: 'Glaze & tea' };
+  const prices = { visit: 0, pottery: 90, styling: 35 };
+  const titles = { visit: 'Studio visit', pottery: 'Pottery for two', styling: 'Styling session' };
   const form = document.querySelector('[data-booking-form]');
   const dateInput = document.querySelector('#booking-date');
   const timeSelect = document.querySelector('#booking-time');
@@ -21,6 +21,13 @@
   function localDateString(date) {
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   }
+  function formatTime(value) {
+    const [hourText, minute] = value.split(':');
+    const hour = Number(hourText);
+    const period = hour >= 12 ? 'pm' : 'am';
+    const displayHour = hour % 12 || 12;
+    return `${displayHour}${minute === '00' ? '' : `:${minute}`} ${period}`;
+  }
   function setOpeningStatus() {
     const today = new Date();
     const weekday = today.getDay();
@@ -29,18 +36,21 @@
     const status = document.querySelector('[data-open-status]');
     const label = document.querySelector('[data-open-label]');
     const open = openingDays.has(weekday) && nowMinutes >= 600 && nowMinutes < 1080;
+    const nextOpening = document.querySelector('[data-next-opening]');
     if (open) {
       status.classList.add('is-open'); status.classList.remove('is-closed');
-      label.textContent = nowMinutes >= 1020 ? 'Open now · closing soon at 6pm' : 'Open now · closes at 6pm';
+      label.textContent = 'Open';
+      if (nextOpening) nextOpening.textContent = 'Open today until 6pm';
     } else {
       status.classList.remove('is-open'); status.classList.add('is-closed');
+      label.textContent = 'Closed';
       let next = new Date(today.getFullYear(), today.getMonth(), today.getDate());
       next.setHours(0, 0, 0, 0);
       for (let offset = 0; offset <= 7; offset += 1) {
         const candidate = new Date(next);
         candidate.setDate(next.getDate() + offset);
         if (openingDays.has(candidate.getDay()) && (offset > 0 || nowMinutes < 600)) {
-          label.textContent = `Closed · opens ${candidate.toLocaleDateString('en-US', { weekday: 'short' })} at 10am`;
+          if (nextOpening) nextOpening.textContent = `Opens ${candidate.toLocaleDateString('en-US', { weekday: 'long' })} at 10am`;
           break;
         }
       }
@@ -78,18 +88,20 @@
     const container = document.querySelector('[data-booking-list]');
     container.replaceChildren();
     const sorted = [...bookings].sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
-    document.querySelector('[data-booking-count]').textContent = `${sorted.length} ${sorted.length === 1 ? 'visit' : 'visits'}`;
+    document.querySelector('[data-booking-count]').textContent = String(sorted.length);
     if (!sorted.length) {
       const empty = document.createElement('p'); empty.className = 'muted no-bookings'; empty.textContent = 'Your saved studio visits will appear here.'; container.append(empty); return;
     }
     sorted.forEach(booking => {
       const card = document.createElement('article'); card.className = 'booking-card';
+      const top = document.createElement('div'); top.className = 'booking-card-top';
       const heading = document.createElement('h4'); heading.textContent = titles[booking.experience] || 'Studio visit';
-      const date = new Date(`${booking.date}T00:00:00`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-      const detail = document.createElement('p'); detail.textContent = `${date} · ${booking.time} · ${booking.guests} ${booking.guests === 1 ? 'guest' : 'guests'} · $${booking.total}`;
-      const person = document.createElement('p'); person.textContent = `Booked for ${booking.name}`;
+      const price = document.createElement('strong'); price.textContent = `$${booking.total}`; top.append(heading, price);
+      const date = new Date(`${booking.date}T00:00:00`).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      const dateLine = document.createElement('p'); dateLine.className = 'booking-card-date'; dateLine.textContent = date;
+      const detail = document.createElement('p'); detail.textContent = `${formatTime(booking.time)} · ${booking.guests} ${booking.guests === 1 ? 'guest' : 'guests'} · ${booking.name}`;
       const cancel = document.createElement('button'); cancel.type = 'button'; cancel.dataset.cancelBooking = booking.id; cancel.textContent = 'Cancel booking';
-      card.append(heading, detail, person, cancel); container.append(card);
+      card.append(top, dateLine, detail, cancel); container.append(card);
     });
   }
 
@@ -108,21 +120,24 @@
 
   function validate(values) {
     const errors = {};
-    if (!/^\p{L}[\p{L}\s.'-]{1,}$/u.test(values.name.trim())) errors.name = 'Enter a name with at least 2 letters.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim())) errors.email = 'Enter a valid email address.';
+    if (!/^\p{L}[\p{L}\s.'-]{1,}$/u.test(values.name.trim())) errors.name = 'Name looks too short.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim())) errors.email = 'That email address doesn’t look right.';
     if (values.phone && (!/^[+()\d\s.-]+$/.test(values.phone) || values.phone.replace(/\D/g, '').length < 9 || values.phone.replace(/\D/g, '').length > 15)) errors.phone = 'Enter 9–15 digits, or leave this blank.';
-    if (!values.experience || !prices[values.experience]) errors.experience = 'Choose an experience.';
+    if (!values.experience || prices[values.experience] === undefined) errors.experience = 'Choose an experience.';
     if (!Number.isInteger(values.guests) || values.guests < 1 || values.guests > 6) errors.guests = 'Choose between 1 and 6 guests.';
-    if (values.experience === 'pottery' && values.guests !== 2) errors.guests = 'Pottery for two requires exactly 2 guests.';
+    if (values.experience === 'pottery' && values.guests !== 2) errors.guests = 'Pottery sessions are for exactly 2 people.';
     if (!values.date) errors.date = 'Choose a date.';
     else {
       const chosen = new Date(`${values.date}T00:00:00`);
       const today = new Date(); today.setHours(0, 0, 0, 0);
       if (Number.isNaN(chosen.getTime()) || chosen < today) errors.date = 'Choose today or a future date.';
-      else if (!openingDays.has(chosen.getDay())) errors.date = 'The studio is open Thursday to Sunday.';
+      else if (!openingDays.has(chosen.getDay())) {
+        const day = chosen.toLocaleDateString('en-US', { weekday: 'long' });
+        errors.date = `We’re closed on ${day}s — choose Thu to Sun.`;
+      }
       else if (bookings.some(booking => booking.date === values.date)) errors.date = 'You already have a booking on this date.';
     }
-    if (!values.time) errors.time = 'Choose a visit time.';
+    if (!values.time) errors.time = 'Please pick a time.';
     else if (values.date) {
       const sameDay = values.date === localDateString(new Date());
       const [hour, minute] = values.time.split(':').map(Number);
@@ -143,6 +158,7 @@
     if (experienceSelect.value === 'pottery') guestSelect.value = '2';
     updateTotal();
   });
+  guestSelect.addEventListener('input', updateTotal);
   guestSelect.addEventListener('change', updateTotal);
   dateInput.min = localDateString(new Date());
   dateInput.addEventListener('change', updateTimeAvailability);
